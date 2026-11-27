@@ -54,3 +54,4 @@ Interacciones resueltas solo con CSS: hover en botones, cards y enlaces (`transi
 - max-width: Para poner un ancho máximo a las imágenes.
 - min-height: altura mínima de un elemento. Se usa en las cards de necesidad para que tengan un alto mínimo pero puedan crecer si el texto es más largo.
 - animation-timing-function: linear: el collage se desplaza siempre a la misma velocidad, sin frenar al final de cada vuelta.
+- type="button": indica que un button no envía ningún formulario. Se usa en los filtros de Trabajos, que en la PEC 5 filtrarán las cards.
