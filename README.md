@@ -10,6 +10,7 @@ PEC 4 - Maquetacion HTML y CSS web a mano
 - Se mantiene el menú visible en escritorio (la web original usa menú desplegable con JS).
 
 ## Recursos usados que no aparecen en los apuntes
-- tittle, se usa dentro de head de cada página. Es el texto que aparece en la pestaña del navegador y como título en los resultados de Google.
+- tittle: se usa dentro de head de cada página. Es el texto que aparece en la pestaña del navegador y como título en los resultados de Google.
 - alt="" (vacío): se usa en las imágenes decorativas del collage. Indica que la imagen es solo decoración, para que los lectores de pantalla la ignoren.
-- playsinline`: atributo de video para que en iPhone el vídeo se reproduzca dentro de la página y no a pantalla completa.
+- playsinline: atributo de video para que en iPhone el vídeo se reproduzca dentro de la página y no a pantalla completa.
+- max-width: Para poner un ancho máximo en las imágenes.
