@@ -34,7 +34,7 @@
 /* HERO */
 .hero {
     overflow: hidden;
-    padding-top: 5rem;
+    padding-top: 9rem;
     text-align: center;
 }
 
@@ -472,12 +472,21 @@
 
 .ayuda__lista {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 30rem);
+    justify-content: center;
     gap: 1.5rem;
-    margin-top: 3rem;
+    margin: 3rem;
+}
+
+.card-necesidad__titulo {
+    font-size: 2rem;
 }
 
 /* SOBRE */
+.sobre {
+    overflow: hidden;
+}
+
 .sobre__texto {
     font-size: 3.75rem;
     line-height: 1.2;
@@ -486,50 +495,78 @@
 
 .sobre__bloque--enlace {
     position: relative;
-    padding: 6rem 0;
+    padding: 18rem 0;
     text-align: center;
 }
 
 .sobre__bloque--enlace .sobre__texto {
-    max-width: 50rem;
-    margin: 0 auto 2rem;
+    max-width: 66rem;
+    margin: 0 auto 2.5rem;
+    font-size: 4.25rem;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
 }
 
 .sobre__flotante {
     position: absolute;
-    width: 12rem;
-    border-radius: 1rem;
+    border-radius: 1.5rem;
+    animation-name: caer;
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
 }
 
 .sobre__flotante:nth-child(1) {
-    top: 0;
-    left: 0;
-    transform: rotate(-6deg);
+    top: -3rem;
+    left: 8%;
+    width: 14rem;
 }
 
 .sobre__flotante:nth-child(2) {
-    top: 1rem;
-    right: 2rem;
-    transform: rotate(5deg);
+    bottom: 0;
+    right: 10%;
+    width: 13rem;
+    animation-duration: 7s;
 }
 
 .sobre__flotante:nth-child(3) {
-    bottom: 0;
-    left: 12%;
-    width: 6rem;
+    top: 6%;
+    left: 58%;
+    width: 12.5rem;
+    border-radius: 50%;
+    animation-duration: 5s;
 }
 
 .sobre__flotante:nth-child(4) {
-    bottom: -1rem;
-    right: 12%;
-    width: 7rem;
-    transform: rotate(-4deg);
+    top: 40%;
+    left: -4rem;
+    width: 10rem;
+    animation-duration: 8s;
 }
 
 .sobre__flotante:nth-child(5) {
-    top: 45%;
-    right: 0;
-    width: 6rem;
+    top: 27%;
+    right: -4rem;
+    width: 8rem;
+    animation-duration: 6.5s;
+}
+
+.sobre__flotante:nth-child(6) {
+    bottom: 2%;
+    left: 14%;
+    width: 10rem;
+    animation-duration: 7.5s;
+}
+
+@keyframes flotar {
+    0% {
+        translate: 0 -0.75rem;
+    }
+    50% {
+        translate: 0 0.75rem;
+    }
+    100% {
+        translate: 0 -0.75rem;
+    }
 }
 
 .sobre__bloque--equipo {
@@ -540,7 +577,7 @@
         "foto-a foto-b texto"
         "foto-a foto-b boton";
     gap: 1.5rem 2rem;
-    margin-top: 4rem;
+    margin-top: 10rem;
 }
 
 .sobre__bloque--equipo .sobre__imagen {
@@ -580,12 +617,12 @@
 /* NEWSLETTER */
 .newsletter {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(1fr 1fr);
     grid-template-areas:
-        "titulo titulo titulo boton"
-        "galeria galeria galeria tarjeta";
+        "titulo boton"
+        "galeria tarjeta";
+    align-items: center;
     gap: 3rem 1.5rem;
-    margin-top: var(--espacio-seccion);
     padding: var(--espacio-seccion) var(--margen-lateral);
     background-color: var(--color-amarillo);
 }
@@ -613,51 +650,81 @@
 .newsletter__imagen {
     flex-basis: 0;
     min-width: 0;
-    aspect-ratio: 3 / 4;
     object-fit: cover;
     border-radius: var(--radio-card);
 }
 
 .newsletter__video {
-    flex-grow: 2;
+    flex-grow: 1;
+    aspect-ratio: 9 / 16;
 }
 
 .newsletter__imagen {
-    flex-grow: 1;
+    flex-grow: 1.35;
+    aspect-ratio: 1;
+    border-radius: 3rem;
 }
 
 .newsletter__tarjeta {
-    grid-area: tarjeta;
+   grid-area: tarjeta;
     align-self: end;
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-end;
-    gap: 1rem 0.5rem;
-    padding: 2rem;
-    border-radius: var(--radio-card);
-    background-color: var(--color-blanco);
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas:
+        "nombre nombre"
+        "texto texto"
+        "suscribir anteriores";
+    justify-content: start;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding: 3.5rem 3rem;
+    border-radius: 3rem;
+    background-color: var(--color-crema);
 }
 
 .newsletter__ilustracion {
     position: absolute;
-    top: -2.5rem;
-    right: 1.5rem;
-    width: 7rem;
-}
-
-.newsletter__nombre,
-.newsletter__texto {
-    flex-basis: 100%;
+    top: -3.5rem;
+    right: 2rem;
+    width: 8rem;
 }
 
 .newsletter__nombre {
-    font-size: 2rem;
+    grid-area: nombre;
+    font-family: Georgia, serif;
+    font-size: 3rem;
+    letter-spacing: -0.02em;
 }
 
 .newsletter__texto {
-    color: var(--color-gris-texto);
-    font-size: 0.875rem;
+    grid-area: texto;
+    max-width: 28rem;
+    font-size: 1.125rem;
+}
+
+.newsletter__tarjeta .boton {
+    grid-area: suscribir;
+    justify-self: start;
+    margin-top: 0.5rem;
+}
+
+.newsletter__enlace {
+    grid-area: anteriores;
+    justify-self: start;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+.newsletter__enlace::after {
+    content: "›";
+    display: inline-block;
+    margin-left: 0.25rem;
+    transition: transform 0.3s;
+}
+
+.newsletter__enlace:hover::after {
+    transform: translateX(0.25rem);
 }
 
 /* FOOTER */
@@ -673,7 +740,7 @@
 }
 
 .footer__mano {
-    width: 4rem;
+    width: 7rem;
     margin: 0 auto 1.5rem;
 }
 
