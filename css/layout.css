@@ -746,6 +746,13 @@
     margin-top: 3rem;
 }
 
+.cabecera-pagina__texto {
+    max-width: 46rem;
+    margin: 2rem auto 2.5rem;
+    font-size: 1.75rem;
+    line-height: 1.3;
+}
+
 /* TRABAJOS */
 .trabajos {
     padding-top: 0;
@@ -755,6 +762,125 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 4rem 2.5rem;
+}
+
+/* SERVICIOS */
+.servicio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5rem;
+}
+
+.servicio--invertido {
+    background-color: var(--color-gris-claro);
+}
+
+.servicio__imagen {
+    width: 100%;
+    aspect-ratio: 6 / 5;
+    object-fit: cover;
+    border-radius: var(--radio-card);
+}
+
+.servicio--invertido .servicio__imagen {
+    order: 2;
+}
+
+.servicio__texto {
+    max-width: 28rem;
+    margin: 0.75rem 0 2rem;
+    color: var(--color-gris-texto);
+    font-size: 1.125rem;
+}
+
+.servicio__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+}
+
+.servicio__lista li::before {
+    content: "— ";
+}
+
+/* PROCESO */
+.proceso__lista {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.paso {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-negro);
+}
+
+.paso__numero {
+    display: block;
+    margin-bottom: 1.5rem;
+    color: var(--color-gris-texto);
+    font-size: 0.875rem;
+}
+
+.paso__titulo {
+    margin-bottom: 0.5rem;
+}
+
+.paso__texto {
+    color: var(--color-gris-texto);
+}
+
+/* RELACIONADOS */
+.relacionados__lista {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem 2.5rem;
+    margin-top: 3rem;
+}
+
+/* FAQ */
+.faq {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+    gap: 3rem;
+}
+
+.faq__item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.faq__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.faq__pregunta {
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.faq__icono {
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+.faq__respuesta {
+    max-width: 44rem;
+    margin-top: 1rem;
+    color: var(--color-gris-texto);
+}
+
+.faq__item--cerrado .faq__respuesta {
+    display: none;
 }
 
 /* FOOTER */
