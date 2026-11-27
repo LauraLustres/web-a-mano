@@ -30,6 +30,9 @@
     color: var(--color-gris-texto);
 }
 
+.header__link--activo {
+    font-weight: 600;
+}
 
 /* HERO */
 .hero {
@@ -407,13 +410,14 @@
     width: 100%;
 }
 
-.card-proyecto {
+.proyectos__lista > .card-proyecto {
     grid-column: span 2;
 }
 
-.card-proyecto--grande {
+.proyectos__lista > .card-proyecto--grande {
     grid-column: span 3;
 }
+
 
 /* TESTIMONIO */
 .testimonio {
@@ -725,6 +729,32 @@
 
 .newsletter__enlace:hover::after {
     transform: translateX(0.25rem);
+}
+
+/* CABECERA DE PÁGINA */
+.cabecera-pagina {
+    padding-top: 9rem;
+    padding-bottom: 4rem;
+    text-align: center;
+}
+
+.filtros {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 3rem;
+}
+
+/* TRABAJOS */
+.trabajos {
+    padding-top: 0;
+}
+
+.trabajos__lista {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem 2.5rem;
 }
 
 /* FOOTER */

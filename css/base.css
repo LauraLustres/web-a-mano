@@ -104,6 +104,8 @@ input {
 .proyectos,
 .testimonio,
 .ayuda,
-.sobre {
+.sobre
+.cabecera-pagina,
+.trabajos {
      padding: var(--espacio-seccion) var(--margen-lateral);
 }
