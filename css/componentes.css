@@ -1,0 +1,136 @@
+/* BOTONES */
+.boton {
+    display: inline-block;
+    padding: 0.875rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radio-boton);
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.boton:hover {
+    background-color: var(--color-negro-hover);
+}
+
+.boton--pequeno {
+    padding: 0.625rem 1.25rem;
+}
+
+.boton--secundario {
+    border-color: var(--color-negro);
+    background-color: transparent;
+    color: var(--color-negro);
+}
+
+.boton--secundario:hover {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+}
+
+.boton--acento {
+    background-color: var(--color-azul);
+    color: var(--color-negro);
+}
+
+.boton--acento:hover {
+    background-color: var(--color-cian);
+}
+
+/* ETIQUETAS */
+.etiqueta {
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radio-boton);
+    background-color: var(--color-blanco-transparente);
+    color: var(--color-blanco);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* CARD DE PROYECTO */
+.card-proyecto {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "media media"
+        "titulo enlace"
+        "texto texto";
+    column-gap: 1rem;
+}
+
+.card-proyecto__imagen,
+.card-proyecto__video {
+    grid-area: media;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radio-card);
+    margin-bottom: 1rem;
+}
+
+.card-proyecto__etiquetas {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.card-proyecto__titulo {
+    grid-area: titulo;
+    font-size: 1.625rem;
+}
+
+.card-proyecto__texto {
+    grid-area: texto;
+    max-width: 30rem;
+    margin-top: 0.25rem;
+    color: var(--color-gris-texto);
+    font-size: 0.875rem;
+}
+
+.card-proyecto__enlace {
+    grid-area: enlace;
+    align-self: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.card-proyecto__enlace::after {
+    content: " →";
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+.card-proyecto__enlace:hover::after {
+    transform: translateX(0.25rem);
+}
+
+/* CARD DE NECESIDAD */
+.card-necesidad {
+    display: flex;
+    align-items: flex-end;
+    min-height: 12rem;
+    padding: 2rem;
+    border-radius: var(--radio-card);
+    background-color: var(--color-aqua);
+    transition: transform 0.3s;
+}
+
+.card-necesidad:nth-child(3n + 2) {
+    background-color: var(--color-cian);
+}
+
+.card-necesidad:nth-child(3n) {
+    background-color: var(--color-amarillo);
+}
+
+.card-necesidad:hover {
+    transform: translateY(-0.25rem);
+}
