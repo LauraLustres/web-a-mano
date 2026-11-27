@@ -34,18 +34,23 @@
 
 .boton--acento {
     background-color: var(--color-azul);
-    color: var(--color-negro);
+    color: var(--color-blanco);
 }
 
 .boton--acento:hover {
-    background-color: var(--color-cian);
+    background-color: var(--color-azul-hover);
+}
+
+.boton--grande {
+    padding: 1.375rem 2.75rem;
+    font-size: 1.5rem;
 }
 
 /* ETIQUETAS */
 .etiqueta {
     padding: 0.25rem 0.625rem;
     border-radius: var(--radio-boton);
-    background-color: var(--color-blanco-transparente);
+    background-color: var(--color-negro-transparente);
     color: var(--color-blanco);
     font-size: 0.75rem;
     font-weight: 500;
@@ -116,7 +121,7 @@
 .card-necesidad {
     display: flex;
     align-items: flex-end;
-    min-height: 12rem;
+    aspect-ratio: 1;
     padding: 2rem;
     border-radius: var(--radio-card);
     background-color: var(--color-aqua);

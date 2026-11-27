@@ -19,7 +19,8 @@
 :root {
     --color-negro: #080808;
     --color-blanco: #ffffff;
-    --color-azul: #0caadb;
+    --color-azul: #0ba5bd;
+    --color-azul-hover: #098ea3;
     --color-cian: #c7fafd;
     --color-aqua: #ade8e8;
     --color-violeta: #771bff;
@@ -29,9 +30,11 @@
     --color-borde: #e4e4e4;
     --color-negro-hover: #2e2e2e;
     --color-blanco-transparente: rgba(255, 255, 255, 0.3);
+    --color-gris-footer: #a3a3a3;
+    --color-negro-transparente: rgba(8, 8, 8, 0.45);
 
-    --ancho-contenedor: 70rem;
-    --margen-lateral: 5rem;
+    
+    --margen-lateral: 2.5rem;
     --espacio-seccion: 6rem;
     --radio-card: 1.5rem;
     --radio-boton: 3rem;
@@ -62,7 +65,7 @@ h3 {
 }
 
 h1 {
-    font-size: 7rem;
+    font-size: 8rem;
 }
 
 h2 {
@@ -100,7 +103,5 @@ input {
 .testimonio,
 .ayuda,
 .sobre {
-    max-width: var(--ancho-contenedor);
-    margin: 0 auto;
-    padding: var(--espacio-seccion) 0;
+     padding: var(--espacio-seccion) var(--margen-lateral);
 }
