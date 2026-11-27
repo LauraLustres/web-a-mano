@@ -1,6 +1,8 @@
 # web-a-mano
 PEC 4 - Maquetacion HTML y CSS web a mano
 
+*Las imágenes y vídeos son de gusta.studio y se usan con fines educativos.   
+
 ## Cambios respecto al diseño de Figma
 - Proyectos: de 4 cards en 2×2 a 5 cards (2 grandes + 3 pequeñas), como la web original.
 - Newsletter en banda amarilla y footer en negro para separar mejor las secciones.
@@ -10,3 +12,4 @@ PEC 4 - Maquetacion HTML y CSS web a mano
 ## Recursos usados que no aparecen en los apuntes
 - tittle, se usa dentro de head de cada página. Es el texto que aparece en la pestaña del navegador y como título en los resultados de Google.
 - alt="" (vacío): se usa en las imágenes decorativas del collage. Indica que la imagen es solo decoración, para que los lectores de pantalla la ignoren.
+- playsinline`: atributo de video para que en iPhone el vídeo se reproduzca dentro de la página y no a pantalla completa.
