@@ -111,6 +111,7 @@ input {
 .servicio,
 .proceso,
 .relacionados,
-.faq {
+.faq,
+.contacto{
      padding: var(--espacio-seccion) var(--margen-lateral);
 }
