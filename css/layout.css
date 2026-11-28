@@ -369,6 +369,11 @@
     transform: rotate(-3deg);
 }
 
+.hero__pieza:nth-child(6),
+.hero__pieza:nth-child(n + 28) {
+    object-fit: contain;
+}
+
 @keyframes desplazar {
     0% {
         transform: translateX(0);
@@ -489,6 +494,7 @@
 /* SOBRE */
 .sobre {
     overflow: hidden;
+    padding-bottom: 12rem;
 }
 
 .sobre__texto {
@@ -987,6 +993,37 @@
 .footer__mano {
     width: 7rem;
     margin: 0 auto 1.5rem;
+     transform-origin: bottom right;
+    animation-name: saludar;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes saludar {
+    0% {
+        transform: rotate(0deg);
+    }
+    10% {
+        transform: rotate(14deg);
+    }
+    20% {
+        transform: rotate(-8deg);
+    }
+    30% {
+        transform: rotate(14deg);
+    }
+    40% {
+        transform: rotate(-4deg);
+    }
+    50% {
+        transform: rotate(10deg);
+    }
+    60% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
 }
 
 .footer__cta-titulo {
@@ -1000,6 +1037,17 @@
     gap: 3rem;
     padding: 4rem 0;
     border-top: 1px solid var(--color-blanco-transparente);
+}
+
+.footer__bloque {
+    position: relative;
+}
+
+.footer__ilustracion {
+    position: absolute;
+    top: -5.5rem;
+    right: 0;
+    width: 6rem;
 }
 
 .footer__lista {
