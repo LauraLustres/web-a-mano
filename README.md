@@ -55,3 +55,4 @@ Interacciones resueltas solo con CSS: hover en botones, cards y enlaces (`transi
 - min-height: altura mínima de un elemento. Se usa en las cards de necesidad para que tengan un alto mínimo pero puedan crecer si el texto es más largo.
 - animation-timing-function: linear: el collage se desplaza siempre a la misma velocidad, sin frenar al final de cada vuelta.
 - type="button": indica que un button no envía ningún formulario. Se usa en los filtros de Trabajos, que en la PEC 5 filtrarán las cards.
+- `<textarea>`: campo de texto de varias líneas para el mensaje del formulario de contacto. El atributo `rows` indica cuántas líneas se ven.
