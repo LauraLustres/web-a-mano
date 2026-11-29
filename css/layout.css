@@ -426,8 +426,10 @@
 
 /* TESTIMONIO */
 .testimonio {
+    position: relative;
     max-width: 60rem;
     margin: 0 auto;
+    color: var(--color-negro);
     padding: 3.5rem;
     border-radius: var(--radio-card);
     background-color: var(--color-cian);
@@ -626,6 +628,7 @@
 
 /* NEWSLETTER */
 .newsletter {
+    color: var(--color-negro);
     display: grid;
     grid-template-columns: repeat(1fr 1fr);
     grid-template-areas:
@@ -739,6 +742,7 @@
 
 /* CABECERA DE PÁGINA */
 .cabecera-pagina {
+    position: relative;
     padding-top: 9rem;
     padding-bottom: 4rem;
     text-align: center;
@@ -759,6 +763,43 @@
     line-height: 1.3;
 }
 
+.cabecera-pagina__mano {
+    display: inline-block;
+    width: 0.6em;
+    transform-origin: bottom right;
+    animation-name: saludar;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+}
+
+.cabecera-pagina__imagen {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    margin-top: 5rem;
+    border-radius: 3rem;
+}
+
+.cabecera-pagina__dibujo {
+    position: absolute;
+    width: 9rem;
+    animation-name: caer;
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+}
+
+.cabecera-pagina__dibujo--izquierda {
+    top: 12rem;
+    left: 8%;
+    rotate: -8deg;
+}
+
+.cabecera-pagina__dibujo--derecha {
+    top: 10rem;
+    right: 8%;
+    rotate: 6deg;
+}
+
 /* TRABAJOS */
 .trabajos {
     padding-top: 0;
@@ -766,8 +807,20 @@
 
 .trabajos__lista {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 4rem 2.5rem;
+}
+
+.testimonio--trabajos {
+    margin-bottom: var(--espacio-seccion);
+}
+
+.testimonio__dibujo {
+    position: absolute;
+    top: -4rem;
+    right: -2rem;
+    width: 7rem;
+    rotate: 8deg;
 }
 
 /* SERVICIOS */
@@ -813,6 +866,25 @@
 }
 
 /* PROCESO */
+
+.proceso {
+    position: relative;
+    margin: 0 var(--margen-lateral);
+    padding: 5rem 4rem;
+    border-radius: 3rem;
+    background-color: var(--color-terracota);
+    color: var(--color-blanco);
+}
+
+.proceso__dibujo {
+    position: absolute;
+    top: -4rem;
+    right: 4rem;
+    width: 9rem;
+    animation-name: caer;
+    animation-duration: 7s;
+    animation-iteration-count: infinite;
+}
 .proceso__lista {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -822,13 +894,12 @@
 
 .paso {
     padding-top: 1.5rem;
-    border-top: 1px solid var(--color-negro);
+    border-top: 1px solid var(--color-blanco);
 }
 
 .paso__numero {
     display: block;
     margin-bottom: 1.5rem;
-    color: var(--color-gris-texto);
     font-size: 0.875rem;
 }
 
@@ -837,7 +908,7 @@
 }
 
 .paso__texto {
-    color: var(--color-gris-texto);
+    color: var(--color-crema);
 }
 
 /* RELACIONADOS */
@@ -850,6 +921,7 @@
 
 /* FAQ */
 .faq {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr 2fr;
     align-items: start;
@@ -889,6 +961,14 @@
     display: none;
 }
 
+.faq__dibujo {
+    position: absolute;
+    top: 14rem;
+    left: 6%;
+    width: 9rem;
+    rotate: -6deg;
+}
+
 /* CONTACTO */
 .contacto {
     display: grid;
@@ -899,6 +979,7 @@
 }
 
 .formulario-contacto {
+    color: var(--color-negro);
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -976,6 +1057,103 @@
 
 .contacto__enlace:hover {
     color: var(--color-azul);
+}
+
+/* COLABORACIÓN */
+.colaboracion {
+    position: relative;
+    overflow: hidden;
+    margin: var(--espacio-seccion) var(--margen-lateral);
+    padding: 5rem 6rem 7rem;
+    border-radius: 3rem;
+    background-color: var(--color-gris-oscuro);
+    color: var(--color-blanco);
+}
+
+.colaboracion__lista {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    max-width: 60rem;
+    margin: 3rem 0;
+}
+
+.colaboracion__numero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3rem;
+    aspect-ratio: 1;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--color-gris-oscuro-claro);
+    color: var(--color-gris-footer);
+}
+
+.colaboracion__subtitulo {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+}
+
+.colaboracion__texto {
+    color: var(--color-gris-footer);
+    font-size: 1.125rem;
+}
+
+.colaboracion__dibujo {
+    position: absolute;
+    right: 5rem;
+    bottom: -2rem;
+    width: 16rem;
+}
+
+/* PÁGINA OSCURA */
+.pagina--oscura {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+}
+
+.pagina--oscura .header {
+    border-bottom-color: var(--color-blanco-transparente);
+    background-color: var(--color-negro);
+}
+
+.pagina--oscura .header__link:hover {
+    color: var(--color-gris-footer);
+}
+
+.pagina--oscura .header .boton {
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+}
+
+.pagina--oscura .header .boton:hover {
+    background-color: var(--color-gris-claro);
+}
+
+.pagina--oscura .filtro {
+    border-color: var(--color-blanco);
+    color: var(--color-blanco);
+}
+
+.pagina--oscura .filtro:hover {
+    background-color: var(--color-blanco-transparente);
+}
+
+.pagina--oscura .filtro--activo,
+.pagina--oscura .filtro--activo:hover {
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+}
+
+.pagina--oscura .card-proyecto__texto,
+.pagina--oscura .contacto__etiqueta {
+    color: var(--color-gris-footer);
+}
+
+.pagina--oscura .footer {
+    border-top: 1px solid var(--color-blanco-transparente);
 }
 
 /* FOOTER */

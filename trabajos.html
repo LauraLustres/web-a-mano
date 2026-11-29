@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body class="pagina--oscura">
     <header class="header">
         <a href="index.html" class="header__logo">
             <img src="img/iconos/logo.png" alt="Gusta, home">
@@ -40,6 +40,7 @@
 
     <main>
     <section class="cabecera-pagina">
+        <img class="cabecera-pagina__dibujo cabecera-pagina__dibujo--izquierda" src="img/collage/chica-rotulador.png" alt="">
         <h1 class="cabecera-pagina__titulo">Work</h1>
 
         <!-- PEC 5: filtros de proyectos. Ahora son estáticos y se muestran todas las cards -->
@@ -53,7 +54,7 @@
 
     <section class="trabajos">
         <div class="trabajos__lista">
-            <article class="card-proyecto card-proyecto--grande">
+            <article class="card-proyecto card-proyecto">
                 <video class="card-proyecto__video" src="video/proyectos/jeanologia.mp4" autoplay loop muted playsinline></video>
                 <ul class="card-proyecto__etiquetas">
                     <li class="etiqueta">Product</li>
@@ -64,7 +65,7 @@
                 <a class="card-proyecto__enlace" href="#">View case</a>
             </article>
 
-            <article class="card-proyecto card-proyecto--grande">
+            <article class="card-proyecto card-proyecto">
                 <video class="card-proyecto__video" src="video/proyectos/oria.mp4" autoplay loop muted playsinline></video>
                 <ul class="card-proyecto__etiquetas">
                     <li class="etiqueta">Product</li>
@@ -76,7 +77,7 @@
                 <a class="card-proyecto__enlace" href="#">View case</a>
             </article>
 
-            <article class="card-proyecto card-proyecto--grande">
+            <article class="card-proyecto card-proyecto">
                 <img class="card-proyecto__imagen" src="img/proyectos/nixfarma.jpg" alt="Pharmacist attending a client">
                 <ul class="card-proyecto__etiquetas">
                     <li class="etiqueta">Product</li>
@@ -87,7 +88,7 @@
                 <a class="card-proyecto__enlace" href="#">View case</a>
             </article>
 
-            <article class="card-proyecto card-proyecto--grande">
+            <article class="card-proyecto card-proyecto">
                 <img class="card-proyecto__imagen" src="img/proyectos/thanqs.jpg" alt="Laptop in an office with the Thanqs dashboard open">
                 <ul class="card-proyecto__etiquetas">
                     <li class="etiqueta">Product</li>
@@ -98,7 +99,7 @@
                 <a class="card-proyecto__enlace" href="#">View case</a>
             </article>
 
-            <article class="card-proyecto card-proyecto--grande">
+            <article class="card-proyecto card-proyecto">
                 <img class="card-proyecto__imagen" src="img/proyectos/moffatt-nichol.jpg" alt="Agenda of an infrastructure inspection platform">
                 <ul class="card-proyecto__etiquetas">
                     <li class="etiqueta">Product</li>
@@ -108,8 +109,8 @@
                 <a class="card-proyecto__enlace" href="#">View case</a>
             </article>
 
-            <article class="card-proyecto card-proyecto--grande">
-                <img class="card-proyecto__imagen" src="img/trabajos/en-temporada.png" alt="En Temporada illustration of seasonal fruits and vegetables">
+            <article class="card-proyecto card-proyecto">
+                <img class="card-proyecto__imagen" src="img/trabajos/en-temporada-vertical.jpg" alt="En Temporada website on a mobile phone">
                 <ul class="card-proyecto__etiquetas">
                     <li class="etiqueta">Brand</li>
                 </ul>
@@ -117,24 +118,47 @@
                 <p class="card-proyecto__texto">Brand identity and menu design</p>
                 <a class="card-proyecto__enlace" href="#">View case</a>
             </article>
+            </div>
+    </section>
+        
+    <section class="testimonio testimonio--trabajos">
+        <img class="testimonio__dibujo" src="img/collage/movil-prismaticos.png" alt="">
+        <p class="testimonio__cita">It's not just the end result that Gusta offers, it's how they are embedded in the project to maximize the value offered in the shortest possible time.</p>
+        <div class="testimonio__autor">
+            <img class="testimonio__foto" src="img/equipo/jose-garcia.jpg" alt="José García de la Guía">
+            <p class="testimonio__nombre">José García de la Guía <br> Port & Logistics IT Consultant</p>
+        </div>
+    </section>
 
-            <article class="card-proyecto card-proyecto--grande">
-                <img class="card-proyecto__imagen" src="img/trabajos/wooferland.png" alt="Wooferland logo on a yellow background">
+    <section class="trabajos">
+        <div class="trabajos__lista">
+            <article class="card-proyecto">
+                <video class="card-proyecto__video" src="video/trabajos/ddi.mp4" autoplay loop muted playsinline></video>
                 <ul class="card-proyecto__etiquetas">
-                    <li class="etiqueta">Websites</li>
-                </ul>
-                <h2 class="card-proyecto__titulo">Wooferland</h2>
-                <p class="card-proyecto__texto">Website for a pet-care brand</p>
+                    <li class="etiqueta">Brand</li>
+            </ul>
+                <h2 class="card-proyecto__titulo">DDI</h2>
+                <p class="card-proyecto__texto">Visual identity for the Department of Industrial Design at UPV</p>
                 <a class="card-proyecto__enlace" href="#">View case</a>
-            </article>
+        </article>
 
-            <article class="card-proyecto card-proyecto--grande">
-                <img class="card-proyecto__imagen" src="img/trabajos/digicare.png" alt="DigiCare website on a mobile phone">
+        <article class="card-proyecto">
+                <img class="card-proyecto__imagen" src="img/trabajos/farmacia-diez.jpg" alt="Event stage with a pink pill-shaped logo">
+                <ul class="card-proyecto__etiquetas">
+                    <li class="etiqueta">Brand</li>
+            </ul>
+                <h2 class="card-proyecto__titulo">Farmacia 10</h2>
+                <p class="card-proyecto__texto">Brand identity for a pharmacy event</p>
+                <a class="card-proyecto__enlace" href="#">View case</a>
+        </article>
+
+        <article class="card-proyecto">
+                <img class="card-proyecto__imagen" src="img/trabajos/ferreteria-dols-vertical.jpg" alt="Ferreteria Dols online shop on a tablet">
                 <ul class="card-proyecto__etiquetas">
                     <li class="etiqueta">Websites</li>
-                </ul>
-                <h2 class="card-proyecto__titulo">DigiCare</h2>
-                <p class="card-proyecto__texto">Digital health website</p>
+            </ul>
+                <h2 class="card-proyecto__titulo">Ferreteria Dols</h2>
+                <p class="card-proyecto__texto">Online shop for a hardware store</p>
                 <a class="card-proyecto__enlace" href="#">View case</a>
             </article>
         </div>

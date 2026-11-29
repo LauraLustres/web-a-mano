@@ -19,7 +19,8 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+
+<body class="pagina--oscura">
     <header class="header">
         <a href="index.html" class="header__logo">
             <img src="img/iconos/logo.png" alt="Gusta, home">
@@ -40,13 +41,13 @@
 
     <main>
     <section class="cabecera-pagina">
-        <h1 class="cabecera-pagina__titulo">Contact</h1>
+        <h1 class="cabecera-pagina__titulo">Contact <img class="cabecera-pagina__mano" src="img/iconos/mano-saludo.png" alt=""></h1>
         <p class="cabecera-pagina__texto">Tell us about your project and we'll get back to you.</p>
     </section>
 
     <section class="contacto">
         <!-- PEC 5: validación del formulario con mensajes de error personalizados -->
-        <form class="formulario-contacto" action="#" method="post">
+        <form class="formulario-contacto"id="formulario" action="#" method="post">
             <div class="formulario-contacto__campo">
                 <label class="formulario-contacto__label" for="nombre">Name</label>
                 <input class="formulario-contacto__input" type="text" id="nombre" name="nombre" placeholder="Your name">
@@ -84,6 +85,46 @@
                 </ul>
             </div>
         </div>
+    </section>
+    <section class="colaboracion">
+    <h2 class="colaboracion__titulo">Start a collaboration</h2>
+    <ol class="colaboracion__lista">
+        <li class="colaboracion__paso">
+            <span class="colaboracion__numero">1</span>
+            <h3 class="colaboracion__subtitulo">Get in touch</h3>
+            <p class="colaboracion__texto">We'd love to hear more about your project and how we can help. Send us an email and we'll get back to you shortly.</p>
+        </li>
+        <li class="colaboracion__paso">
+            <span class="colaboracion__numero">2</span>
+            <h3 class="colaboracion__subtitulo">Meeting → Proposal</h3>
+            <p class="colaboracion__texto">We'll meet to discuss and negotiate the scope, followed by a proposal. Agree? Let's do this!</p>
+        </li>
+        <li class="colaboracion__paso">
+            <span class="colaboracion__numero">3</span>
+            <h3 class="colaboracion__subtitulo">Let's get started!</h3>
+            <p class="colaboracion__texto">We're excited to go on this journey together and committed to make this a great collaboration.</p>
+        </li>
+    </ol>
+    <a href="#formulario" class="boton boton--acento">Send a message</a>
+    <img class="colaboracion__dibujo" src="img/collage/videollamada.png" alt="">
+</section>
+
+<section class="newsletter">
+    <h2 class="newsletter__titulo">Stay connected with updates, insights, and inspiration.</h2>
+    <a href="https://www.instagram.com/gusta.studio/" class="boton">@gusta.studio</a>
+
+    <div class="newsletter__galeria">
+        <video class="newsletter__video" src="video/newsletter/instagram-reel.mp4" autoplay loop muted playsinline></video>
+        <img class="newsletter__imagen" src="img/newsletter/lectora-diseno.jpg" alt="Woman reading a design book">
+    </div>
+
+    <article class="newsletter__tarjeta">
+        <img class="newsletter__ilustracion" src="img/newsletter/ala-delta.png" alt="">
+        <h3 class="newsletter__nombre">The Socarrat</h3>
+        <p class="newsletter__texto">Our newsletter with a digestible selection of inspiring finds. Sent every month, from our screen to yours.</p>
+        <a href="#" class="boton">Subscribe</a>
+        <a href="#" class="newsletter__enlace">Previous issues</a>
+     </article>
     </section>
 </main>
 
