@@ -83,12 +83,10 @@
 .card-proyecto {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr auto;
     grid-template-areas:
-        "media media"
-        "titulo enlace"
-        "texto texto";
-    column-gap: 1rem;
+        "media"
+        "titulo"
+        "texto";
 }
 
 .card-proyecto__imagen,
@@ -127,23 +125,6 @@
     font-size: 0.875rem;
 }
 
-.card-proyecto__enlace {
-    grid-area: enlace;
-    align-self: center;
-    font-size: 0.875rem;
-    font-weight: 600;
-}
-
-.card-proyecto__enlace::after {
-    content: " →";
-    display: inline-block;
-    margin-left: 0.375rem;
-    transition: transform 0.3s;
-}
-
-.card-proyecto__enlace:hover::after {
-    transform: translateX(0.25rem);
-}
 
 /* CARD DE NECESIDAD */
 .card-necesidad {

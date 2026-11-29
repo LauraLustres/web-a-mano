@@ -496,6 +496,7 @@
 /* SOBRE */
 .sobre {
     overflow: hidden;
+    scroll-margin-top:4.5rem;
     padding-bottom: 12rem;
 }
 
@@ -743,8 +744,7 @@
 /* CABECERA DE PÁGINA */
 .cabecera-pagina {
     position: relative;
-    padding-top: 9rem;
-    padding-bottom: 4rem;
+    padding: 9rem var(--margen-lateral) 4rem;
     text-align: center;
 }
 
@@ -773,8 +773,9 @@
 }
 
 .cabecera-pagina__imagen {
+    display:block;
     width: 100%;
-    aspect-ratio: 21 / 9;
+    aspect-ratio: 16/ 9;
     object-fit: cover;
     margin-top: 5rem;
     border-radius: 3rem;
@@ -912,7 +913,26 @@
 }
 
 /* RELACIONADOS */
+
+.relacionados {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "titulo boton"
+        "lista lista";
+    align-items: center;
+}
+
+.relacionados__titulo {
+    grid-area: titulo;
+}
+
+.relacionados > .boton {
+    grid-area: boton;
+}
+
 .relacionados__lista {
+     grid-area: lista;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 3rem 2.5rem;
@@ -985,7 +1005,7 @@
     gap: 1.25rem;
     padding: 2.5rem;
     border-radius: var(--radio-card);
-    background-color: var(--color-gris-claro);
+    background-color: var(--color-azul);
 }
 
 .formulario-contacto__campo {
@@ -995,6 +1015,7 @@
 }
 
 .formulario-contacto__label {
+    color: var(--color-blanco);
     font-size: 0.875rem;
     font-weight: 500;
 }
@@ -1062,7 +1083,6 @@
 /* COLABORACIÓN */
 .colaboracion {
     position: relative;
-    overflow: hidden;
     margin: var(--espacio-seccion) var(--margen-lateral);
     padding: 5rem 6rem 7rem;
     border-radius: 3rem;
@@ -1104,7 +1124,7 @@
 .colaboracion__dibujo {
     position: absolute;
     right: 5rem;
-    bottom: -2rem;
+    bottom: -4rem;
     width: 16rem;
 }
 
