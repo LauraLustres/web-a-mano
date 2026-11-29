@@ -393,7 +393,7 @@
     margin: 0 auto;
     font-size: 3.75rem;
     line-height: 1.2;
-    letter-spacing: -0.03em
+    letter-spacing: -0.03em;
 }
 
 .intro__texto:first-child {
@@ -483,10 +483,10 @@
 
 .ayuda__lista {
     display: grid;
-    grid-template-columns: repeat(3, 30rem);
-    justify-content: center;
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
-    margin: 3rem;
+    max-width: 66rem;
+    margin: 3rem auto 0;
 }
 
 .card-necesidad__titulo {
@@ -496,7 +496,7 @@
 /* SOBRE */
 .sobre {
     overflow: hidden;
-    scroll-margin-top:4.5rem;
+    scroll-margin-top: 4.5rem;
     padding-bottom: 12rem;
 }
 
@@ -570,7 +570,7 @@
     animation-duration: 7.5s;
 }
 
-@keyframes flotar {
+@keyframes caer {
     0% {
         translate: 0 -0.75rem;
     }
@@ -631,7 +631,6 @@
 .newsletter {
     color: var(--color-negro);
     display: grid;
-    grid-template-columns: repeat(1fr 1fr);
     grid-template-areas:
         "titulo boton"
         "galeria tarjeta";
@@ -680,7 +679,7 @@
 }
 
 .newsletter__tarjeta {
-   grid-area: tarjeta;
+    grid-area: tarjeta;
     align-self: end;
     position: relative;
     display: grid;
@@ -773,9 +772,9 @@
 }
 
 .cabecera-pagina__imagen {
-    display:block;
+    display: block;
     width: 100%;
-    aspect-ratio: 16/ 9;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     margin-top: 5rem;
     border-radius: 3rem;
@@ -814,14 +813,6 @@
 
 .testimonio--trabajos {
     margin-bottom: var(--espacio-seccion);
-}
-
-.testimonio__dibujo {
-    position: absolute;
-    top: -4rem;
-    right: -2rem;
-    width: 7rem;
-    rotate: 8deg;
 }
 
 /* SERVICIOS */
@@ -1266,15 +1257,13 @@
 }
 
 .footer__texto,
-.footer__mail,
 .footer__link {
     color: var(--color-gris-footer);
     font-size: 0.875rem;
     transition: color 0.3s;
 }
 
-.footer__texto,
-.footer__mail {
+.footer__texto {
     margin-bottom: 1.5rem;
 }
 

@@ -37,7 +37,6 @@
     --color-blanco-transparente: rgba(255, 255, 255, 0.3);
     --color-gris-footer: #a3a3a3;
     --color-negro-transparente: rgba(8, 8, 8, 0.45);
-
     
     --margen-lateral: 2.5rem;
     --espacio-seccion: 6rem;
@@ -98,7 +97,8 @@ ol {
 }
 
 button,
-input {
+input
+textarea {
     font-family: inherit;
     font-size: inherit;
 }
@@ -108,7 +108,7 @@ input {
 .proyectos,
 .testimonio,
 .ayuda,
-.sobre
+.sobre,
 .cabecera-pagina,
 .trabajos,
 .servicio,
@@ -116,5 +116,5 @@ input {
 .relacionados,
 .faq,
 .contacto{
-     padding: var(--espacio-seccion) var(--margen-lateral);
+    padding: var(--espacio-seccion) var(--margen-lateral);
 }
