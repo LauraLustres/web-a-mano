@@ -49,19 +49,30 @@ gusta-maqueta/
 
 Las clases siguen la metodología **BEM** (`bloque__elemento--modificador`).
 
-| Componente | Clase | Variantes |
-|---|---|---|
-| Botón | `.boton` | `--pequeno`, `--secundario`, `--acento`, `--grande` |
-| Etiqueta | `.etiqueta` | — |
-| Card de proyecto | `.card-proyecto` | `--grande` |
-| Card de necesidad | `.card-necesidad` | colores alternos con `:nth-child` |
-|
-| Testimonio | `.testimonio` | `--trabajos` (sin caja, sobre fondo oscuro) | Inicio y Trabajos |
+| Componente | Clase | Variantes | Dónde se usa |
+|---|---|---|---|
+| Botón | `.boton` | `--pequeno`, `--secundario`, `--acento`, `--grande` | Todas las páginas |
+| Filtro | `.filtro` | `--activo` | Trabajos |
+| Etiqueta | `.etiqueta` | — | Cards de proyecto |
+| Card de proyecto | `.card-proyecto` | `--grande` | Inicio, Trabajos y Servicios |
+| Card de necesidad | `.card-necesidad` | colores alternos con `:nth-child` | Inicio |
+| Testimonio | `.testimonio` | `--trabajos` (separación con las cards) | Inicio y Trabajos |
 | Cabecera de página | `.cabecera-pagina` | dibujos `--izquierda` y `--derecha` | Trabajos, Servicios y Contacto |
 | Newsletter | `.newsletter` | — | Inicio y Contacto |
 
 El header, el footer y el bloque final de contacto son iguales en todas las páginas. Las páginas oscuras se consiguen con el modificador `pagina--oscura` en el `body`, que solo cambia los colores necesarios.
 
+## Responsive
+
+La web es responsive con tres puntos de corte, siguiendo la estrategia desktop first:
+
+| Punto de corte | Dispositivo | Principales cambios |
+|---|---|---|
+| 1024px | Tablet | Rejillas de 3-4 columnas pasan a 2, newsletter y contacto en una columna, cuadrados de ayuda en tarjetas horizontales |
+| 768px | Tablet en vertical | Cuadrados de ayuda en una columna e ilustraciones de "creative link" recolocadas |
+| 600px | Móvil | Una columna, header en dos filas, textos y márgenes reducidos mediante variables |
+
+Se ha comprobado en anchos de 320 a 2560px sin scroll horizontal ni elementos superpuestos. Las medidas usan `rem`, `em`, `vw` y porcentajes; los `px` solo aparecen en los `@media`.
 
 ## Bloques interactivos (pendientes para la PEC 5)
 
@@ -77,6 +88,9 @@ En esta PEC no se ha usado JavaScript. Estos bloques están maquetados y marcado
 | Validación del formulario | contacto.html | Validación básica del navegador (`type="email"`) | Mensajes de error personalizados |
 
 Interacciones resueltas solo con CSS: hover en botones, cards y enlaces (`transition`), burbujas de respuesta (`:hover` y `opacity`), collage en movimiento, imágenes flotantes y mano saludando (`@keyframes`) y header fijo (`position: sticky`).
+
+- `row-gap`: separación solo entre filas en flex y grid (se usa en el header y en "Related projects" en móvil).
+- `justify-items`: alinea en horizontal todos los elementos de un grid a la vez (en móvil, el título y el botón de "Related projects" quedan a la izquierda).
 
 
 ## Cambios respecto al diseño de Figma
@@ -134,6 +148,8 @@ Interacciones resueltas solo con CSS: hover en botones, cards y enlaces (`transi
 - `animation-timing-function: linear`: el collage se desplaza siempre a la misma velocidad, sin frenar al final de cada vuelta.
 - `animation-iteration-count: infinite`: las animaciones se repiten sin parar (aparece en los apuntes como añadido, todavía no visto en clase).
 - `scroll-margin-top`: espacio que deja el navegador por encima de una sección al saltar a ella con un enlace (`#sobre`), para que el header fijo no la tape.
+- `row-gap`: separación solo entre filas en flex y grid (se usa en el header y en "Related projects" en móvil).
+- `justify-items`: alinea en horizontal todos los elementos de un grid a la vez (en móvil, el título y el botón de "Related projects" quedan a la izquierda).
 
 ## Créditos
 
