@@ -151,6 +151,10 @@ Interacciones resueltas solo con CSS: hover en botones, cards y enlaces (`transi
 - `row-gap`: separación solo entre filas en flex y grid (se usa en el header y en "Related projects" en móvil).
 - `justify-items`: alinea en horizontal todos los elementos de un grid a la vez (en móvil, el título y el botón de "Related projects" quedan a la izquierda).
 
+**JS**
+- `aria-label`: da un nombre al botón del menú hamburguesa para los lectores de pantalla, ya que el botón solo tiene un icono y no texto visible.
+- `grid-column: 1 / -1`: hace que un elemento ocupe toda la fila de una rejilla, tenga las columnas que tenga (`-1` es la última línea). Se usa para la reseña dentro de la rejilla de Trabajos.
+
 ## Créditos
 
 Las imágenes, los vídeos y los textos son de [gusta.studio](https://gusta.studio/) y se usan con fines educativos. La tipografía Inter tiene licencia libre (SIL Open Font License), incluida en `fuentes/licencia-inter.txt`.
