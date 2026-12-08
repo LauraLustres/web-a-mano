@@ -203,26 +203,55 @@
     /* HEADER */
     .header {
         flex-wrap: wrap;
-        row-gap: 0.75rem;
+        gap: 0.75rem;
+    }
+
+    .header__logo {
+        margin-right: auto;
+    }
+
+    .header__menu {
+        display: flex;
     }
 
     .header__nav {
+        display: none;
         order: 3;
         width: 100%;
     }
 
+    .header__nav--abierto {
+        display: block;
+        animation-name: aparecer;
+        animation-duration: 0.3s;
+    }
+
     .header__lista {
-        justify-content: space-between;
-        gap: 1rem;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0;
     }
 
-    /* HERO */
-    .hero {
-        padding-top: 4rem;
+    .header__link {
+        display: block;
+        padding: 0.875rem 0;
+        border-bottom: 1px solid var(--color-borde);
+        font-size: 1.5rem;
     }
 
-    .hero__collage {
-        margin-top: 2rem;
+    .pagina--oscura .header__link {
+        border-bottom-color: var(--color-blanco-transparente);
+    }
+
+    @keyframes aparecer {
+        0% {
+            opacity: 0;
+            transform: translateY(-0.5rem);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     /* PROYECTOS */
