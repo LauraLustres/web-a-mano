@@ -370,3 +370,43 @@ if (formularioContacto) {
         });
     });
 }
+
+/*
+FONDO DE "SOBRE" CON EL SCROLL (index.html)
+   Cuando la sección "sobre" llega al centro de la pantalla,
+   su fondo pasa de blanco a crema. Al salir de ella, por
+   arriba o por abajo, vuelve a blanco.
+*/
+// 1. SELECCIONAR ELEMENTOS
+// Solo existe en index.html; en el resto de páginas es null.
+const seccionSobre = document.querySelector(".sobre");
+
+// 2. FUNCIONES
+
+// Comprueba si la sección está en el centro de la pantalla.
+// getBoundingClientRect da la posición de la sección respecto a la
+// ventana: top es su borde de arriba y bottom su borde de abajo.
+// Está "en el centro" si empieza por encima de la mitad de la
+// pantalla y termina por debajo de ella.
+function actualizarFondoSobre() {
+    const posicion = seccionSobre.getBoundingClientRect();
+    const mitadPantalla = window.innerHeight / 2;
+
+    if (posicion.top < mitadPantalla && posicion.bottom > mitadPantalla) {
+        seccionSobre.classList.add("sobre--color");
+    } else {
+        seccionSobre.classList.remove("sobre--color");
+    }
+}
+
+// 3. EVENTOS
+if (seccionSobre) {
+    // El evento scroll salta cada vez que se desplaza la página.
+    // Se escucha en window porque lo que se mueve es la ventana.
+    window.addEventListener("scroll", actualizarFondoSobre);
+
+    // También se ejecuta una vez al cargar: si se entra con el enlace
+    // "About" (index.html#sobre), la página ya aparece en esta sección
+    // sin que el usuario haya hecho scroll.
+    actualizarFondoSobre();
+}

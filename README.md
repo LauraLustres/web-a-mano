@@ -159,6 +159,8 @@ Interacciones resueltas solo con CSS: hover en botones, cards y enlaces (`transi
 - `evento.preventDefault()` (JS): evita la acción por defecto del evento; en el formulario, que se envíe y recargue la página antes de validarlo.
 - `.length` en textos (JS): número de caracteres de un texto (en los apuntes aparece con arrays).
 - En la expresión regular del email: `\.` (un punto literal), `{2,}` (2 o más veces) y rangos como `[a-zA-Z0-9._-]`.
+- `getBoundingClientRect()`: devuelve la posición de un elemento respecto a la ventana (`top`, `bottom`...). Se usa para saber si la sección "sobre" está en el centro de la pantalla.
+- `window.innerHeight`: alto de la ventana del navegador, en píxeles.
 
 ## Créditos
 
