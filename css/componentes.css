@@ -117,6 +117,10 @@
     font-size: 1.625rem;
 }
 
+.card-proyecto--oculta {
+    display: none;
+}
+
 .card-proyecto__texto {
     grid-area: texto;
     max-width: 30rem;

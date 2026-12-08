@@ -845,8 +845,18 @@
     gap: 4rem 2.5rem;
 }
 
+.trabajos__lista .card-proyecto {
+    animation-name: aparecer;
+    animation-duration: 0.4s;
+}
+
 .testimonio--trabajos {
-    margin-bottom: var(--espacio-seccion);
+    grid-column: 1 / -1;
+    margin: 0 auto;
+}
+
+.testimonio--oculto {
+    display: none;
 }
 
 /* SERVICIOS */

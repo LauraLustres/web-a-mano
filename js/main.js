@@ -94,3 +94,83 @@ if (faq) {
         });
     });
 }
+
+/*
+FILTROS DE PROYECTOS (trabajos.html)
+   Al pulsar un filtro se muestran solo las cards que tienen
+   esa categoría entre sus etiquetas. "All" las muestra todas.
+   Mientras hay un filtro activo se oculta la reseña, para que
+   los proyectos filtrados queden seguidos y no separados por ella.
+*/
+
+// 1. SELECCIONAR ELEMENTOS
+// Los dos solo existen en trabajos.html; en el resto de páginas son null.
+const listaFiltros = document.querySelector(".filtros");
+const seccionTrabajos = document.querySelector(".trabajos");
+
+// 2. FUNCIONES
+
+// Devuelve true si la card tiene una etiqueta con ese texto.
+// Se usa un for y no forEach porque así se puede salir con return
+// en cuanto se encuentra la etiqueta, sin mirar el resto.
+function tieneCategoria(tarjeta, categoria) {
+    const etiquetas = tarjeta.querySelectorAll(".etiqueta");
+
+    for (let i = 0; i < etiquetas.length; i++) {
+        if (etiquetas[i].innerText === categoria) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Muestra la card si el filtro es "All" o si tiene la categoría;
+// si no, le añade la clase que la oculta (definida en el CSS).
+function filtrarProyectos(categoria, tarjetas) {
+    tarjetas.forEach(function (tarjeta) {
+        if (categoria === "All" || tieneCategoria(tarjeta, categoria)) {
+            tarjeta.classList.remove("card-proyecto--oculta");
+        } else {
+            tarjeta.classList.add("card-proyecto--oculta");
+        }
+    });
+}
+
+// La reseña solo se ve con "All". Con cualquier otro filtro se oculta,
+// porque si no quedaría en medio y algunos proyectos saldrían debajo de ella.
+function mostrarResena(categoria, resena) {
+    if (categoria === "All") {
+        resena.classList.remove("testimonio--oculto");
+    } else {
+        resena.classList.add("testimonio--oculto");
+    }
+}
+
+// Quita el estado activo de todos los filtros y se lo pone
+// solo al pulsado, para que se vea cuál está elegido.
+function marcarFiltroActivo(botonElegido, botones) {
+    botones.forEach(function (boton) {
+        boton.classList.remove("filtro--activo");
+    });
+    botonElegido.classList.add("filtro--activo");
+}
+
+// 3. EVENTOS
+if (listaFiltros) {
+    // Todo se busca dentro de su sección, no en todo el documento.
+    const botonesFiltro = listaFiltros.querySelectorAll(".filtro");
+    const tarjetasProyecto = seccionTrabajos.querySelectorAll(".card-proyecto");
+    const resenaTrabajos = seccionTrabajos.querySelector(".testimonio");
+
+    botonesFiltro.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            // El texto del botón ("All", "Product"...) es la categoría.
+            // Se guarda en una constante para no leerlo tres veces.
+            const categoria = boton.innerText;
+
+            marcarFiltroActivo(boton, botonesFiltro);
+            filtrarProyectos(categoria, tarjetasProyecto);
+            mostrarResena(categoria, resenaTrabajos);
+        });
+    });
+}

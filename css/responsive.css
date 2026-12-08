@@ -21,6 +21,11 @@
         margin-left: var(--margen-lateral);
     }
 
+    .testimonio--trabajos {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
     /* AYUDA */
     .ayuda__lista {
         grid-template-columns: repeat(2, 1fr);
