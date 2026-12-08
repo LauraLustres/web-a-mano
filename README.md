@@ -133,6 +133,7 @@ Interacciones resueltas solo con CSS: hover en botones, cards y enlaces (`transi
 - `playsinline`: atributo de `video` para que en iPhone el vídeo se reproduzca dentro de la página y no a pantalla completa.
 - `type="button"`: indica que un `button` no envía ningún formulario. Se usa en los filtros de Trabajos, que en la PEC 5 filtrarán las cards.
 - `<textarea>`: campo de texto de varias líneas para el mensaje del formulario de contacto. El atributo `rows` indica cuántas líneas se ven.
+- `novalidate`: desactiva la validación automática del navegador en el formulario de contacto, para mostrar mensajes de error propios.
 
 **CSS**
 
@@ -154,6 +155,10 @@ Interacciones resueltas solo con CSS: hover en botones, cards y enlaces (`transi
 **JS**
 - `aria-label`: da un nombre al botón del menú hamburguesa para los lectores de pantalla, ya que el botón solo tiene un icono y no texto visible.
 - `grid-column: 1 / -1`: hace que un elemento ocupe toda la fila de una rejilla, tenga las columnas que tenga (`-1` es la última línea). Se usa para la reseña dentro de la rejilla de Trabajos.
+- `.value` (JS): lee o cambia el texto escrito en un campo de formulario (input o textarea).
+- `evento.preventDefault()` (JS): evita la acción por defecto del evento; en el formulario, que se envíe y recargue la página antes de validarlo.
+- `.length` en textos (JS): número de caracteres de un texto (en los apuntes aparece con arrays).
+- En la expresión regular del email: `\.` (un punto literal), `{2,}` (2 o más veces) y rangos como `[a-zA-Z0-9._-]`.
 
 ## Créditos
 
