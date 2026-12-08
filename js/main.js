@@ -174,3 +174,199 @@ if (listaFiltros) {
         });
     });
 }
+
+/*
+CONVERSACIÓN DE "HOW CAN WE HELP YOU?" (index.html)
+   Al pulsar un cuadrado, Gusta "escribe" (aparecen tres puntos)
+   y, pasado un momento, aparece su respuesta en un bocadillo.
+   Solo puede haber una conversación abierta a la vez; si se
+   pulsa la que ya está abierta, se cierra.
+*/
+
+// 1. SELECCIONAR ELEMENTOS
+// Solo existe en index.html; en el resto de páginas es null.
+const listaAyuda = document.querySelector(".ayuda__lista");
+
+// Guarda la referencia del setTimeout que está en marcha.
+// Hace falta para poder cancelarlo con clearTimeout si el usuario
+// pulsa otro cuadrado antes de que llegue la respuesta.
+// Es let porque su valor cambia en cada clic.
+let temporizadorRespuesta = null;
+
+// 2. FUNCIONES
+
+// Quita los dos estados (escribiendo y abierta) de todos los cuadrados.
+// classList.remove admite varias clases separadas por comas.
+function cerrarConversaciones(tarjetas) {
+    tarjetas.forEach(function (tarjeta) {
+        tarjeta.classList.remove("card-necesidad--escribiendo", "card-necesidad--abierta");
+    });
+}
+
+// Abre la conversación del cuadrado pulsado.
+function abrirConversacion(tarjetaElegida, tarjetas) {
+    // Antes de cerrar nada, se comprueba si este cuadrado ya estaba activo
+    // (escribiendo o con la respuesta abierta).
+    const estabaActiva = tarjetaElegida.classList.contains("card-necesidad--abierta") ||
+        tarjetaElegida.classList.contains("card-necesidad--escribiendo");
+
+    // Se cancela la respuesta pendiente, si la hay. Si no se hiciera,
+    // al pulsar rápido varios cuadrados la respuesta podría aparecer
+    // en uno que ya no está elegido.
+    clearTimeout(temporizadorRespuesta);
+    cerrarConversaciones(tarjetas);
+
+    // Si estaba activo, el clic sirve para cerrarlo: la función termina aquí.
+    if (estabaActiva) {
+        return;
+    }
+
+    // Primero los tres puntos de "escribiendo"...
+    tarjetaElegida.classList.add("card-necesidad--escribiendo");
+
+    // ...y 900 milisegundos después, la respuesta.
+    temporizadorRespuesta = setTimeout(function () {
+        tarjetaElegida.classList.remove("card-necesidad--escribiendo");
+        tarjetaElegida.classList.add("card-necesidad--abierta");
+    }, 900);
+}
+
+// 3. EVENTOS
+if (listaAyuda) {
+    const tarjetasAyuda = listaAyuda.querySelectorAll(".card-necesidad");
+
+    tarjetasAyuda.forEach(function (tarjeta) {
+        const botonTarjeta = tarjeta.querySelector(".card-necesidad__boton");
+
+        botonTarjeta.addEventListener("click", function () {
+            abrirConversacion(tarjeta, tarjetasAyuda);
+        });
+    });
+}
+
+/*
+ VALIDACIÓN DEL FORMULARIO DE CONTACTO (contacto.html)
+   Al enviar, se comprueba cada campo. Si hay errores, se
+   muestran debajo de cada campo y no se envía. Si está todo
+   bien, se muestra un mensaje de agradecimiento y se vacía.
+   Mientras el usuario corrige un campo con error, el error
+   se quita en cuanto el dato ya es correcto.
+*/
+// 1. SELECCIONAR ELEMENTOS Y DATOS
+// Solo existe en contacto.html; en el resto de páginas es null.
+const formularioContacto = document.querySelector(".formulario-contacto");
+
+// Expresión regular para el email: letras, números o . _ -
+// después una @, después el dominio, un punto y al menos 2 letras.
+// Ejemplo válido: laura@gmail.com
+const patronCorreo = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+// 2. FUNCIONES
+
+// Devuelve el mensaje de error de un campo, o "" si es correcto.
+// Se elige qué comprobar según el atributo name del campo (switch).
+// trim quita los espacios del principio y del final, para que
+// escribir solo espacios no cuente como haber escrito algo.
+function obtenerError(entrada) {
+    const valor = entrada.value.trim();
+
+    switch (entrada.getAttribute("name")) {
+        case "nombre":
+            if (valor === "") {
+                return "Please write your name.";
+            }
+            if (valor.length < 2) {
+                return "Your name must have at least 2 letters.";
+            }
+            break;
+        case "correo":
+            if (valor === "") {
+                return "Please write your email.";
+            }
+            if (!patronCorreo.test(valor)) {
+                return "This email doesn't look right (example: you@email.com).";
+            }
+            break;
+        case "mensaje":
+            if (valor.length < 10) {
+                return "Tell us a bit more (at least 10 characters).";
+            }
+            break;
+    }
+    // "empresa" no tiene ningún case: es opcional y siempre es correcto.
+    return "";
+}
+
+// Comprueba un campo, escribe su mensaje de error y pone o quita
+// el estado de error. Devuelve true si el campo es correcto.
+// Se usa innerText (y no innerHTML) porque es más seguro.
+function comprobarCampo(campo) {
+    const entrada = campo.querySelector(".formulario-contacto__input");
+    const textoError = campo.querySelector(".formulario-contacto__error");
+    const mensaje = obtenerError(entrada);
+
+    textoError.innerText = mensaje;
+
+    // Un texto con contenido es truthy; "" es falsy.
+    if (mensaje) {
+        campo.classList.add("formulario-contacto__campo--error");
+        return false;
+    }
+    campo.classList.remove("formulario-contacto__campo--error");
+    return true;
+}
+
+// 3. EVENTOS
+if (formularioContacto) {
+    // Se busca todo dentro del formulario, no en todo el documento.
+    const camposContacto = formularioContacto.querySelectorAll(".formulario-contacto__campo");
+    const mensajeExito = formularioContacto.querySelector(".formulario-contacto__exito");
+
+    // Esta función está dentro del if porque usa camposContacto y
+    // mensajeExito, que solo existen si hay formulario en la página.
+    function enviarFormulario(evento) {
+        // Evita que el formulario se envíe y recargue la página:
+        // primero hay que comprobar los datos.
+        evento.preventDefault();
+
+        // Se comprueban TODOS los campos (no se para en el primer error),
+        // para que el usuario vea a la vez todo lo que tiene que corregir.
+        let formularioValido = true;
+        camposContacto.forEach(function (campo) {
+            if (!comprobarCampo(campo)) {
+                formularioValido = false;
+            }
+        });
+
+        if (!formularioValido) {
+            mensajeExito.classList.remove("formulario-contacto__exito--visible");
+            return;
+        }
+
+        // Todo correcto: mensaje personalizado con el nombre (template string).
+        const nombre = formularioContacto.querySelector("#nombre").value.trim();
+        mensajeExito.innerText = `Thanks, ${nombre}! We'll get back to you very soon.`;
+        mensajeExito.classList.add("formulario-contacto__exito--visible");
+
+        // Se vacían los campos para que se vea que se ha enviado.
+        camposContacto.forEach(function (campo) {
+            campo.querySelector(".formulario-contacto__input").value = "";
+        });
+    }
+
+    // El evento submit salta al pulsar "Send message" o Enter.
+    formularioContacto.addEventListener("submit", enviarFormulario);
+
+    // Mientras el usuario escribe en un campo que tiene error,
+    // se vuelve a comprobar para quitar el error en cuanto esté bien.
+    // Solo si ya tenía error: no se avisa antes de que intente enviar.
+    camposContacto.forEach(function (campo) {
+        const entrada = campo.querySelector(".formulario-contacto__input");
+
+        entrada.addEventListener("input", function () {
+            if (campo.classList.contains("formulario-contacto__campo--error")) {
+                comprobarCampo(campo);
+            }
+        });
+    });
+}

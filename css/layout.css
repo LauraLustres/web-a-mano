@@ -1100,6 +1100,42 @@
     margin-top: 0.5rem;
 }
 
+.formulario-contacto__error {
+    display: none;
+    align-self: flex-start;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radio-boton);
+    background-color: var(--color-error-fondo);
+    color: var(--color-error);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.formulario-contacto__campo--error .formulario-contacto__input {
+    border-color: var(--color-error);
+}
+
+.formulario-contacto__campo--error .formulario-contacto__error {
+    display: block;
+    animation-name: aparecer;
+    animation-duration: 0.3s;
+}
+
+.formulario-contacto__exito {
+    display: none;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+    font-weight: 600;
+}
+
+.formulario-contacto__exito--visible {
+    display: block;
+    animation-name: aparecer;
+    animation-duration: 0.3s;
+}
+
 .contacto__info {
     display: flex;
     flex-direction: column;

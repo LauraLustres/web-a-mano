@@ -173,7 +173,54 @@
     transition: opacity 0.3s, transform 0.3s;
 }
 
-.card-necesidad:hover .card-necesidad__respuesta {
+.card-necesidad__boton {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.card-necesidad__boton::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.card-necesidad--escribiendo .card-necesidad__respuesta,
+.card-necesidad--abierta .card-necesidad__respuesta {
     opacity: 1;
     transform: translateY(0);
+}
+
+.card-necesidad--escribiendo .card-necesidad__respuesta {
+    left: auto;
+    font-size: 0;
+}
+
+.card-necesidad--escribiendo .card-necesidad__respuesta::after {
+    content: "• • •";
+    font-size: 1rem;
+    animation-name: parpadear;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes parpadear {
+    0% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.3;
+    }
 }

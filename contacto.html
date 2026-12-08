@@ -52,25 +52,30 @@
     </section>
 
     <section class="contacto">
-        <!-- PEC 5: validación del formulario con mensajes de error personalizados -->
-        <form class="formulario-contacto" id="formulario" action="#" method="post">
+                <!-- Validación: al enviar se comprueba cada campo y se muestran los errores (js/main.js) -->
+        <form class="formulario-contacto" id="formulario" action="#" method="post" novalidate>
             <div class="formulario-contacto__campo">
                 <label class="formulario-contacto__label" for="nombre">Name</label>
                 <input class="formulario-contacto__input" type="text" id="nombre" name="nombre" placeholder="Your name">
+                <p class="formulario-contacto__error"></p>
             </div>
             <div class="formulario-contacto__campo">
                 <label class="formulario-contacto__label" for="correo">Email</label>
                 <input class="formulario-contacto__input" type="email" id="correo" name="correo" placeholder="you@email.com">
+                <p class="formulario-contacto__error"></p>
             </div>
             <div class="formulario-contacto__campo">
-                <label class="formulario-contacto__label" for="empresa">Company</label>
+                <label class="formulario-contacto__label" for="empresa">Company (optional)</label>
                 <input class="formulario-contacto__input" type="text" id="empresa" name="empresa" placeholder="Your company">
+                <p class="formulario-contacto__error"></p>
             </div>
             <div class="formulario-contacto__campo">
                 <label class="formulario-contacto__label" for="mensaje">How can we help you?</label>
                 <textarea class="formulario-contacto__input" id="mensaje" name="mensaje" rows="6" placeholder="Tell us about your project"></textarea>
+                <p class="formulario-contacto__error"></p>
             </div>
             <button class="boton formulario-contacto__boton" type="submit">Send message</button>
+            <p class="formulario-contacto__exito"></p>
         </form>
 
         <div class="contacto__info">
