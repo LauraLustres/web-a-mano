@@ -158,34 +158,42 @@
         <h2 class="faq__titulo">FAQ</h2>
         <img class="faq__dibujo" src="img/collage/naranja-bandera.png" alt="">
 
-        <!-- PEC 5: acordeón. Ahora la primera pregunta está abierta y el resto cerradas -->
+                <!-- Acordeón: cada pregunta se abre y se cierra al hacer clic (js/main.js) -->
         <div class="faq__lista">
-            <div class="faq__item">
-                <div class="faq__cabecera">
-                    <h3 class="faq__pregunta">How long does a project take?</h3>
-                    <span class="faq__icono">−</span>
-                </div>
+            <div class="faq__item faq__item--abierto">
+                <h3 class="faq__pregunta">
+                    <button class="faq__boton" type="button">
+                        How long does a project take?
+                        <span class="faq__icono">+</span>
+                    </button>
+                </h3>
                 <p class="faq__respuesta">It depends on the scope: a few weeks for a website, a few months for a digital product.</p>
             </div>
-            <div class="faq__item faq__item--cerrado">
-                <div class="faq__cabecera">
-                    <h3 class="faq__pregunta">How is the budget defined?</h3>
-                    <span class="faq__icono">+</span>
-                </div>
+            <div class="faq__item">
+                <h3 class="faq__pregunta">
+                    <button class="faq__boton" type="button">
+                        How is the budget defined?
+                        <span class="faq__icono">+</span>
+                    </button>
+                </h3>
                 <p class="faq__respuesta">We define it together after a first meeting, based on the scope, the deadlines and the team needed.</p>
             </div>
-            <div class="faq__item faq__item--cerrado">
-                <div class="faq__cabecera">
-                    <h3 class="faq__pregunta">Do you work with remote teams?</h3>
-                    <span class="faq__icono">+</span>
-                </div>
+            <div class="faq__item">
+                <h3 class="faq__pregunta">
+                    <button class="faq__boton" type="button">
+                        Do you work with remote teams?
+                        <span class="faq__icono">+</span>
+                    </button>
+                </h3>
                 <p class="faq__respuesta">Yes. We work with teams all over the world and adapt to your tools and time zone.</p>
             </div>
-            <div class="faq__item faq__item--cerrado">
-                <div class="faq__cabecera">
-                    <h3 class="faq__pregunta">What do you need to get started?</h3>
-                    <span class="faq__icono">+</span>
-                </div>
+            <div class="faq__item">
+                <h3 class="faq__pregunta">
+                    <button class="faq__boton" type="button">
+                        What do you need to get started?
+                        <span class="faq__icono">+</span>
+                    </button>
+                </h3>
                 <p class="faq__respuesta">A short call to understand your goals, your users and the challenges of your project.</p>
             </div>
         </div>

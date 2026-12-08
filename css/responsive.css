@@ -243,16 +243,7 @@
         border-bottom-color: var(--color-blanco-transparente);
     }
 
-    @keyframes aparecer {
-        0% {
-            opacity: 0;
-            transform: translateY(-0.5rem);
-        }
-        100% {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
+
 
     /* PROYECTOS */
     .proyectos__lista {

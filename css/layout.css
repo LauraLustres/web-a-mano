@@ -978,32 +978,60 @@
     border-bottom: 1px solid var(--color-borde);
 }
 
-.faq__cabecera {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2rem;
-}
-
 .faq__pregunta {
     font-size: 1.375rem;
     font-weight: 500;
     letter-spacing: -0.01em;
 }
 
+.faq__boton {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
 .faq__icono {
     font-size: 1.75rem;
     line-height: 1;
+    transition: transform 0.3s;
 }
 
 .faq__respuesta {
+    display: none;
     max-width: 44rem;
     margin-top: 1rem;
     color: var(--color-gris-texto);
 }
 
-.faq__item--cerrado .faq__respuesta {
-    display: none;
+.faq__item--abierto .faq__icono {
+    transform: rotate(45deg);
+}
+
+.faq__item--abierto .faq__respuesta {
+    display: block;
+    animation-name: aparecer;
+    animation-duration: 0.3s;
+}
+
+@keyframes aparecer {
+    0% {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .faq__dibujo {
