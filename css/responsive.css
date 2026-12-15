@@ -140,15 +140,6 @@
         grid-template-columns: 1fr;
     }
 
-    /* CABECERA DE PÁGINA */
-    .cabecera-pagina__dibujo {
-        width: 6rem;
-    }
-
-    .cabecera-pagina__dibujo--izquierda,
-    .cabecera-pagina__dibujo--derecha {
-        top: 3rem;
-    }
 
     /* FOOTER */
     .footer__columnas {
@@ -247,8 +238,6 @@
     .pagina--oscura .header__link {
         border-bottom-color: var(--color-blanco-transparente);
     }
-
-
 
     /* PROYECTOS */
     .proyectos__lista {
@@ -385,20 +374,6 @@
         font-size: 0.875rem;
     }
 
-    .cabecera-pagina__dibujo {
-        width: 4rem;
-    }
-
-    .cabecera-pagina__dibujo--izquierda {
-        top: 0.75rem;
-        left: 0.5rem;
-    }
-
-    .cabecera-pagina__dibujo--derecha {
-        top: 0.75rem;
-        right: 0.5rem;
-    }
-
     .cabecera-pagina__imagen {
         margin-top: 3rem;
         border-radius: 1.5rem;
@@ -452,9 +427,7 @@
     }
 
     .faq__dibujo {
-        top: 2rem;
-        right: 1rem;
-        left: auto;
+        position: static;
         width: 5rem;
     }
 
@@ -503,7 +476,6 @@
     }
 
     .footer__ilustracion {
-        top: -5.5rem;
         width: 4.5rem;
     }
 

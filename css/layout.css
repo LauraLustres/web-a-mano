@@ -820,23 +820,11 @@
 }
 
 .cabecera-pagina__dibujo {
-    position: absolute;
-    width: 9rem;
+    display: inline-block;
+    width: 0.8em;
     animation-name: caer;
     animation-duration: 6s;
     animation-iteration-count: infinite;
-}
-
-.cabecera-pagina__dibujo--izquierda {
-    top: 12rem;
-    left: 8%;
-    rotate: -8deg;
-}
-
-.cabecera-pagina__dibujo--derecha {
-    top: 10rem;
-    right: 8%;
-    rotate: 6deg;
 }
 
 /* TRABAJOS */
@@ -910,7 +898,7 @@
 
 .proceso {
     position: relative;
-    margin: 0 var(--margen-lateral);
+    margin: 4rem var(--margen-lateral) 0;
     padding: 5rem 4rem;
     border-radius: 3rem;
     background-color: var(--color-terracota);
@@ -1355,7 +1343,7 @@
 
 .footer__ilustracion {
     position: absolute;
-    top: -5.5rem;
+    bottom: 100%;
     right: 0;
     width: 6rem;
 }
