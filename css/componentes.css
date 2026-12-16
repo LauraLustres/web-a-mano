@@ -87,6 +87,11 @@
         "media"
         "titulo"
         "texto";
+    transition: transform 0.3s;
+}
+
+.card-proyecto:hover {
+    transform: scale(1.03);
 }
 
 .card-proyecto__imagen,
