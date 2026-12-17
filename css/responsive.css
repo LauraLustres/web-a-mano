@@ -484,3 +484,10 @@
         gap: 1rem;
     }
 }
+
+/* PANTALLAS TÁCTILES */
+@media (hover: none) {
+    .cursor {
+        display: none;
+    }
+}

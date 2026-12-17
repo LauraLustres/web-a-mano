@@ -259,6 +259,8 @@ Se ha comprobado en anchos de 320 a 2560px sin scroll horizontal ni elementos su
 - `animation-iteration-count: infinite`: las animaciones se repiten sin parar (aparece en los apuntes como añadido, todavía no visto en clase).
 - `scroll-margin-top`: espacio que deja el navegador por encima de una sección al saltar a ella con un enlace (`#sobre`), para que el header fijo no la tape.
 - `grid-column: 1 / -1`: hace que un elemento ocupe toda la fila de una rejilla, tenga las columnas que tenga (`-1` es la última línea). Se usa para la reseña dentro de la rejilla de Trabajos.
+- `pointer-events: none`: hace que un elemento no reciba clics; los clics pasan al elemento de debajo. Se usa en el círculo del cursor.
+- `@media (hover: none)`: se aplica en pantallas sin ratón (móviles y tablets); se usa para ocultar el círculo del cursor.
 
 **JavaScript**
 
@@ -268,6 +270,9 @@ Se ha comprobado en anchos de 320 a 2560px sin scroll horizontal ni elementos su
 - Expresión regular del email: `\.` (un punto literal), `{2,}` (dos o más veces) y rangos como `[a-zA-Z0-9._-]`.
 - `getBoundingClientRect()`: devuelve la posición de un elemento respecto a la ventana (`top`, `bottom`...). Se usa para saber si la sección "sobre" está en el centro de la pantalla.
 - `window.innerHeight`: alto de la ventana del navegador, en píxeles.
+- Eventos del ratón: `mousemove` (al mover el ratón), `mouseenter` y `mouseleave` (al entrar y salir de un elemento), `mousedown` y `mouseup` (al pulsar y soltar el botón).
+- `evento.clientX` y `evento.clientY`: posición del ratón dentro de la ventana, en píxeles.
+- `document.documentElement`: el elemento `html` de la página; se usa para saber cuándo el ratón sale de la ventana.
 
 ---
 

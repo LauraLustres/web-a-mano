@@ -410,3 +410,68 @@ if (seccionSobre) {
     // sin que el usuario haya hecho scroll.
     actualizarFondoSobre();
 }
+
+/* 
+   CURSOR PERSONALIZADO (todas las páginas)
+   Un círculo blanco sigue al ratón. Con mix-blend-mode: difference
+   invierte los colores de lo que tiene debajo, así que se ve
+   igual sobre fondo blanco, negro o una foto.
+   Crece al pasar por enlaces, botones y cards, y se encoge al hacer clic.
+*/
+
+// 1. SELECCIONAR ELEMENTOS
+const circuloCursor = document.querySelector(".cursor");
+// Elementos sobre los que el círculo se hace grande.
+const elementosDestacados = document.querySelectorAll("a, button, .card-proyecto");
+
+// 2. FUNCIONES
+
+// Coloca el círculo donde está el ratón.
+// clientX y clientY son la posición del ratón dentro de la ventana,
+// que es la misma referencia que usa position: fixed.
+function moverCursor(evento) {
+    circuloCursor.style.left = evento.clientX + "px";
+    circuloCursor.style.top = evento.clientY + "px";
+
+    // El círculo y el cursor oculto se activan con el primer movimiento.
+    // Así, si JavaScript falla, se sigue viendo el cursor normal del navegador.
+    circuloCursor.classList.add("cursor--visible");
+    document.body.classList.add("con-cursor");
+}
+
+// Oculta el círculo cuando el ratón sale de la ventana,
+// para que no se quede "congelado" en el borde.
+function ocultarCursor() {
+    circuloCursor.classList.remove("cursor--visible");
+}
+
+function agrandarCursor() {
+    circuloCursor.classList.add("cursor--grande");
+}
+
+function reducirCursor() {
+    circuloCursor.classList.remove("cursor--grande");
+}
+
+// Mientras se mantiene pulsado el botón del ratón, el círculo se encoge.
+function pulsarCursor() {
+    circuloCursor.classList.add("cursor--pulsado");
+}
+
+function soltarCursor() {
+    circuloCursor.classList.remove("cursor--pulsado");
+}
+
+// 3. EVENTOS
+if (circuloCursor) {
+    document.addEventListener("mousemove", moverCursor);
+    document.documentElement.addEventListener("mouseleave", ocultarCursor);
+    document.addEventListener("mousedown", pulsarCursor);
+    document.addEventListener("mouseup", soltarCursor);
+
+    // mouseenter / mouseleave: al entrar y al salir del elemento con el ratón.
+    elementosDestacados.forEach(function (elemento) {
+        elemento.addEventListener("mouseenter", agrandarCursor);
+        elemento.addEventListener("mouseleave", reducirCursor);
+    });
+}

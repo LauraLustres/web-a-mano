@@ -229,3 +229,42 @@
         opacity: 0.3;
     }
 }
+
+/* CURSOR */
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background-color: var(--color-blanco);
+    mix-blend-mode: difference;
+    pointer-events: none;
+    opacity: 0;
+    translate: -50% -50%;
+    transition: width 0.3s, height 0.3s, scale 0.15s, opacity 0.3s;
+}
+
+.cursor--visible {
+    opacity: 1;
+}
+
+.cursor--grande {
+    width: 4rem;
+    height: 4rem;
+}
+
+.cursor--pulsado {
+    scale: 0.6;
+}
+
+.con-cursor {
+    cursor: none;
+}
+
+.con-cursor input,
+.con-cursor textarea {
+    cursor: text;
+}
