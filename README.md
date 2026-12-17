@@ -1,12 +1,21 @@
-# Gusta · Maquetación web (PEC 4 y PEC 5)
+# Gusta · Proyecto final
 
-Maquetación con HTML y CSS de la web del estudio de diseño [Gusta](https://gusta.studio/), a partir del diseño visual realizado en Figma en la PEC 3.
+Recreación de la web del estudio de diseño [Gusta](https://gusta.studio/), maquetada con HTML y CSS e interacciones con JavaScript, a partir del diseño visual realizado en Figma.
 
 - Web publicada: https://lauralustres.github.io/web-a-mano/
 - Diseño en Figma (PEC 3): [Diseño web a mano en Figma](https://www.figma.com/design/EmyqVWxdcKJ7j3BDAnAdsq/Dise%C3%B1o_webamano)
+
+El proyecto se ha desarrollado en varias fases:
+
+1. **Investigación y wireframe** (PEC 1 y 2).
+2. **Diseño visual en Figma** (PEC 3).
+3. **Maquetación con HTML y CSS** (PEC 4).
+4. **Interacciones con JavaScript** (PEC 5).
+5. **Revisión final:** corrección del responsive y nuevas interacciones.
+
 ---
 
-## PEC 5 · Interacciones con JavaScript
+## Interacciones con JavaScript
 
 Todo el JavaScript está en un único archivo externo, `js/main.js`, enlazado al final del `body` de las cuatro páginas. No hay JavaScript dentro del HTML (ni `<script>` con código ni atributos como `onclick`): todos los eventos se añaden con `addEventListener`.
 
@@ -20,6 +29,7 @@ Todo el JavaScript está en un único archivo externo, `js/main.js`, enlazado al
 | 4 | Conversación "How can we help you?" | Inicio | `click` | Muestra unos puntos de "escribiendo" y después la respuesta de Gusta |
 | 5 | Validación del formulario | Contacto | `submit` e `input` | Comprueba cada campo, muestra los errores y un mensaje de agradecimiento |
 | 6 | Fondo de "sobre" con el scroll | Inicio | `scroll` | El fondo de la sección pasa de blanco a crema al llegar a ella |
+| 7 | Cursor personalizado | Todas | `mousemove`, `mouseenter`, `mouseleave`, `mousedown` | Un círculo sigue al ratón, invierte los colores de lo que tiene debajo y crece sobre enlaces, botones y cards |
 
 ### Cómo funciona cada una
 
@@ -46,6 +56,9 @@ Los errores se escriben con `innerText` debajo de cada campo y se marcan con la 
 
 **6. Fondo de "sobre" con el scroll** (index.html)
 Con cada movimiento del scroll se comprueba, con `getBoundingClientRect`, si la sección "sobre" está en el centro de la pantalla. Si lo está, se le añade la clase `sobre--color` y el fondo pasa a crema con una transición; al salir, vuelve a blanco. También se comprueba al cargar la página, por si se entra desde el enlace "About".
+
+**7. Cursor personalizado** (todas las páginas)
+Un círculo blanco sigue al ratón con `mousemove`, usando su posición (`clientX` y `clientY`). Con `mix-blend-mode: difference` invierte los colores de lo que tiene debajo, así que se ve sobre cualquier fondo. Con `mouseenter` y `mouseleave` crece al pasar por enlaces, botones y cards, y con `mousedown` se encoge al hacer clic. El cursor normal solo se oculta cuando JavaScript funciona, y en pantallas táctiles el círculo no aparece.
 
 ### Flujo de las interacciones
 
@@ -120,7 +133,7 @@ JavaScript solo cambia clases (`classList`); el aspecto de cada estado está en 
 
 ---
 
-## PEC 4 · Maquetación
+## Maquetación con HTML Y CSS
 
 ### Páginas maquetadas
 
@@ -273,6 +286,14 @@ Se ha comprobado en anchos de 320 a 2560px sin scroll horizontal ni elementos su
 - Eventos del ratón: `mousemove` (al mover el ratón), `mouseenter` y `mouseleave` (al entrar y salir de un elemento), `mousedown` y `mouseup` (al pulsar y soltar el botón).
 - `evento.clientX` y `evento.clientY`: posición del ratón dentro de la ventana, en píxeles.
 - `document.documentElement`: el elemento `html` de la página; se usa para saber cuándo el ratón sale de la ventana.
+
+---
+
+## Revisión final
+
+- **Responsive:** los dibujos decorativos que tapaban texto o quedaban sueltos en algunos anchos se han atado al contenido. Los de las cabeceras van dentro del título con el ancho en `em`, la ilustración del footer se apoya encima de su bloque con `bottom: 100%`, el de la FAQ vuelve al flujo normal en móvil y "How we work" tiene margen superior para el dibujo. Comprobado de 320 a 1920px.
+- **Cards de proyecto:** se agrandan ligeramente al pasar el ratón (`:hover` con `transform: scale` y `transition`).
+- **Cursor personalizado** (interacción 7).
 
 ---
 
